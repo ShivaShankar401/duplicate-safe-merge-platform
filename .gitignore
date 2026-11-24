@@ -1,0 +1,38 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python files
+*.pyc
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Frontend dependencies and build files
+node_modules/
+dist/
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# PostgreSQL database backups
+*.backup
+*.dump
+
+# Uploaded datasets
+backend/data/uploads/
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

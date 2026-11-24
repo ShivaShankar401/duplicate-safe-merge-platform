@@ -1,0 +1,27 @@
+# Render deployment configuration
+# https://render.com
+
+services:
+  - type: web
+    name: merge-platform-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: merge-platform-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        value: https://your-vercel-app.vercel.app
+      - key: DEBUG
+        value: "false"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "50"
+
+databases:
+  - name: merge-platform-db
+    databaseName: merge_platform
+    user: merge_user
+    plan: free
