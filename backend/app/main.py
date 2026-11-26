@@ -7,9 +7,13 @@ import logging
 
 from .core.config import get_settings
 from .core.database import engine, Base
+from sqlalchemy import text
 
-# Import all models so SQLAlchemy metadata is aware of all tables
-from .models import record, duplicate_group, lineage, upload  # noqa: F401
+# Import models to ensure registration
+from .models import (  # noqa: F401
+    Record, DuplicateGroup, DataLineage, UploadSession,
+    MergeBatch, StagingRecord, GoldenRecord, QuarantineRecord
+)
 from .api.routes import health, dashboard, upload as upload_route, records, duplicates, reports
 
 logger = logging.getLogger("uvicorn.error")
@@ -18,10 +22,15 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Ensure PostgreSQL tables exist upon application startup."""
+    """Verify PostgreSQL connectivity upon application startup.
+    
+    Database schema and table lifecycle are managed exclusively via Alembic migrations.
+    Base.metadata.create_all is intentionally NOT invoked here to prevent bypassing Alembic.
+    """
     try:
-        Base.metadata.create_all(bind=engine)
-        logger.info("PostgreSQL database tables verified/created successfully.")
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1;"))
+        logger.info("PostgreSQL database connection verified successfully (migrations managed by Alembic).")
     except Exception as exc:
         logger.warning(
             f"Could not connect to PostgreSQL during startup ({exc}). "

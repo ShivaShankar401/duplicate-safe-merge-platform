@@ -1,11 +1,13 @@
 """Application configuration loaded from environment variables."""
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import field_validator
 from functools import lru_cache
 import os
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
     # App
     APP_NAME: str = "Duplicate-Safe Merge Platform"
     APP_VERSION: str = "1.0.0"
@@ -30,10 +32,6 @@ class Settings(BaseSettings):
                 "DATABASE_URL must start with 'postgresql://' or 'postgresql+psycopg2://'."
             )
         return v
-
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
 
     @property
     def allowed_origins_list(self) -> list[str]:

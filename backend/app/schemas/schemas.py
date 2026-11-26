@@ -1,5 +1,5 @@
 """Pydantic schemas for API requests/responses."""
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from typing import Optional, List, Any
 from datetime import datetime
 
@@ -7,6 +7,8 @@ from datetime import datetime
 # ── Upload ──────────────────────────────────────────────────────────────────
 
 class UploadSessionResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     filename: str
     total_rows: int
@@ -14,9 +16,6 @@ class UploadSessionResponse(BaseModel):
     skipped_rows: int
     status: str
     created_at: datetime
-
-    class Config:
-        from_attributes = True
 
 
 # ── Record ───────────────────────────────────────────────────────────────────
@@ -40,6 +39,8 @@ class RecordBase(BaseModel):
 
 
 class RecordResponse(RecordBase):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     upload_session_id: Optional[int]
     row_number: Optional[int]
@@ -50,13 +51,12 @@ class RecordResponse(RecordBase):
     source_file: Optional[str]
     ingested_at: Optional[datetime]
 
-    class Config:
-        from_attributes = True
-
 
 # ── Duplicate Group ───────────────────────────────────────────────────────────
 
 class DuplicateGroupResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     order_id: str
     record_count: int
@@ -67,9 +67,6 @@ class DuplicateGroupResponse(BaseModel):
     recommendation: Optional[str]
     repair_status: str
     created_at: Optional[datetime]
-
-    class Config:
-        from_attributes = True
 
 
 class RepairPreviewResponse(BaseModel):

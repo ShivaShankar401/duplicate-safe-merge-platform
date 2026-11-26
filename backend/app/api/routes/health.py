@@ -1,5 +1,5 @@
 """Health-check endpoint verifying PostgreSQL connectivity."""
-from datetime import datetime
+from datetime import datetime, timezone
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -33,5 +33,5 @@ def health_check(db: Session = Depends(get_db)):
         database_type="PostgreSQL",
         database_name=db_name,
         server_version=server_version,
-        timestamp=datetime.utcnow(),
+        timestamp=datetime.now(timezone.utc),
     )
